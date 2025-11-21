@@ -1,8 +1,9 @@
 import { FaBookmark } from "react-icons/fa";
-import {  HiFilm, HiSearch } from "react-icons/hi";
-
+import { HiFilm, HiSearch } from "react-icons/hi";
+import { useMovie } from "../services/context";
 
 export default function Header() {
+  const { setPage, page } = useMovie();
   return (
     <div className="flex justify-between cursor-pointer">
       <div className="flex items-center gap-0.5">
@@ -10,16 +11,24 @@ export default function Header() {
         <h2>Movie Finder</h2>
       </div>
       <div className="flex items-center gap-2">
-      <div className="flex items-center gap-1">
-        <HiSearch className="text-2xl" />
-        <span>Search</span>
+        {page === "watchlist" ? (
+          <div
+            className="flex items-center gap-1"
+            onClick={() => setPage("home")}
+          >
+            <HiSearch className="text-2xl" />
+            <span>Search</span>
+          </div>
+        ) : (
+          <div
+            className="flex items-center gap-1"
+            onClick={() => setPage("watchlist")}
+          >
+            <FaBookmark className="text-2xl" />
+            <span>Watchlist</span>
+          </div>
+        )}
       </div>
-      <div className="flex items-center gap-1">
-        <FaBookmark className="text-2xl" />
-        <span>Watchlist</span>
-      </div>
-      </div>
-      
     </div>
   );
 }
