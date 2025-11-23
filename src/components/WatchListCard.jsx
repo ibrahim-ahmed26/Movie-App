@@ -3,8 +3,12 @@ import Stars from "./Stars";
 
 export default function WatchListCard({ movie }) {
   const { Poster: poster, Title: title, Type: type, imdbID: id } = movie;
-  const { activeCard, setActiveCard, removeFromWatchList } = useMovie();
+  const { activeCard, setActiveCard, removeFromWatchList, updateMovie } =
+    useMovie();
   const isActive = activeCard === id;
+  function handleRating(id, rating) {
+    updateMovie(id, rating);
+  }
   return (
     <div className="bg-gray-700   flex justify-between items-center mt-5 px-2 py-4 rounded-lg">
       <div
@@ -24,7 +28,7 @@ export default function WatchListCard({ movie }) {
         >
           <p className="capitalize w-full font-semibold">{title}</p>
           <p className="capitalize ">{type}</p>
-          <Stars />
+          <Stars movieId={id} onRatingChange={handleRating} />
         </div>
       </div>
 

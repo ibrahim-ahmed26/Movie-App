@@ -7,10 +7,16 @@ function MovieProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const [movies, setMovies] = useState([]);
   const [page, setPage] = useState("home");
-  const [watchList, setWatchList] = useState([]);
+  const [watchList, setWatchList] = useState(() => {
+    const saved = localStorage.getItem("watchlist");
+    return saved ? JSON.parse(saved) : [];
+  });
   const [error, setError] = useState(null);
   const [query, setQuery] = useState("");
   const [activeCard, setActiveCard] = useState(null);
+  useEffect(()=> {
+    localStorage.setItem("watchlist",JSON.stringify(watchList))
+  },[watchList])
   function addToWatchList(id, movie) {
     if (watchList.some((item) => item.imdbID === id)) {
       alert("Already In Your WatchList");
