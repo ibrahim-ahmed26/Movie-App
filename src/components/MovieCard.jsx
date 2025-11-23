@@ -1,7 +1,6 @@
 import { useMovie } from "../services/context";
-import WatchListCard from "./WatchListCard";
 
-export default function MovieCard({ movie, activeCard, setActiveCard }) {
+export default function MovieCard({ movie }) {
   const {
     Poster: poster,
     Title: title,
@@ -16,7 +15,7 @@ export default function MovieCard({ movie, activeCard, setActiveCard }) {
     Year: "2016",
     imdbID: "tt4244162",
   };
-
+  const { activeCard, setActiveCard } = useMovie();
   const isActive = activeCard === id;
 
   const fallbackImage =
@@ -58,7 +57,7 @@ export default function MovieCard({ movie, activeCard, setActiveCard }) {
           className="border-2 duration-300 cursor-pointer px-4 py-2 border-gray-300 mt-4 hover:bg-gray-300 hover:text-gray-600 transition-all"
           onClick={(e) => {
             e.stopPropagation();
-            addToWatchList(movie);
+            addToWatchList(id, movie);
             setPage("watchlist");
           }}
         >

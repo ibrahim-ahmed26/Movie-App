@@ -10,8 +10,23 @@ function MovieProvider({ children }) {
   const [watchList, setWatchList] = useState([]);
   const [error, setError] = useState(null);
   const [query, setQuery] = useState("");
-  function addToWatchList(movie) {
+  const [activeCard, setActiveCard] = useState(null);
+  function addToWatchList(id, movie) {
+    if (watchList.some((item) => item.imdbID === id)) {
+      alert("Already In Your WatchList");
+      return;
+    }
     setWatchList((prev) => [...prev, movie]);
+  }
+  function removeFromWatchList(id) {
+    setWatchList((prev) => prev.filter((movie) => movie.imdbID !== id));
+  }
+  function updateMovie(id, rating) {
+    setWatchList((prev) =>
+      prev.map((movie) =>
+        movie.imdbID === id ? { ...movie, Rates: rating } : movie
+      )
+    );
   }
   useEffect(() => {
     async function fetchMovies() {
@@ -49,6 +64,10 @@ function MovieProvider({ children }) {
         setPage,
         addToWatchList,
         watchList,
+        activeCard,
+        setActiveCard,
+        removeFromWatchList,
+        updateMovie,
       }}
     >
       {children}
